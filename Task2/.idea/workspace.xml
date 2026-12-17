@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="3f02cef3-45a4-4cd6-b9fc-c9e921623033" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Ludo/Color.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Ludo/Color.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Ludo/ConsolePlayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Ludo/ConsolePlayer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Ludo/Ludo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Ludo/Ludo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Ludo/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Ludo/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Ludo/Move.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Ludo/Move.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Ludo/Rules.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Ludo/Rules.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Ludo/Token.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Ludo/Token.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="3.8069254296268165E-11" />
+      <entry key="MS500" value="0.01429360488886354" />
+      <entry key="S2" value="0.6255513753055727" />
+      <entry key="S5" value="2.2147958063472406" />
+      <entry key="S10" value="4.513060459521548" />
+      <entry key="S30" value="8.268520742554559" />
+      <entry key="S60" value="12.149296122388701" />
+      <entry key="M2" value="20.459613172126318" />
+      <entry key="M5" value="34.51681198360779" />
+      <entry key="M10" value="42.755086460106604" />
+      <entry key="M15" value="46.11740965564858" />
+      <entry key="M30" value="49.85067393704571" />
+      <entry key="H1" value="51.87028721627671" />
+      <entry key="H2" value="52.920980073242326" />
+      <entry key="H4" value="53.45689764861291" />
+      <entry key="D1" value="53.90897956196834" />
+      <entry key="W1" value="53.986984694322345" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0001124834211668" />
+      <entry key="S2" value="1.1029845627038952" />
+      <entry key="S5" value="1.4028179840838961" />
+      <entry key="S10" value="1.6346797866877762" />
+      <entry key="S30" value="1.8731813864772582" />
+      <entry key="S60" value="2.128395782409781" />
+      <entry key="M2" value="2.7378867653563477" />
+      <entry key="M5" value="3.729598372656716" />
+      <entry key="M10" value="4.279957160628939" />
+      <entry key="M15" value="4.498785198453608" />
+      <entry key="M30" value="4.738147752899855" />
+      <entry key="H1" value="4.866133367405776" />
+      <entry key="H2" value="4.932314741300921" />
+      <entry key="H4" value="4.9659672409319215" />
+      <entry key="D1" value="4.994301282599923" />
+      <entry key="W1" value="4.999185243896134" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.01663078412425732" />
+      <entry key="MS500" value="0.4535016630059516" />
+      <entry key="S2" value="1.4543416026606033" />
+      <entry key="S5" value="3.3262177119913034" />
+      <entry key="S10" value="5.877626584836704" />
+      <entry key="S30" value="9.986434788618897" />
+      <entry key="S60" value="14.166839985370778" />
+      <entry key="M2" value="23.10564488273385" />
+      <entry key="M5" value="38.18510229989283" />
+      <entry key="M10" value="46.99727628690132" />
+      <entry key="M15" value="50.58909345734451" />
+      <entry key="M30" value="54.57420732138659" />
+      <entry key="H1" value="56.72882654057408" />
+      <entry key="H2" value="57.84942329021788" />
+      <entry key="H4" value="58.42091014194478" />
+      <entry key="D1" value="58.902952385364195" />
+      <entry key="W1" value="58.98612294972897" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="3MPeWEwctZPkIbFhIdxSbB6RKii" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/alex/repos/OOP",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Ludo" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3f02cef3-45a4-4cd6-b9fc-c9e921623033" name="Changes" comment="" />
+      <created>1795256662059</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795256662059</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

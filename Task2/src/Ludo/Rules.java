@@ -68,7 +68,7 @@ public class Rules {
                 for (Token other : new ArrayList<>(board.getTokensOnSharedCell(cell))) {
                     if (other.getOwner() != player) {
                         other.sendToBase();
-                        System.out.println("  -> Срублена " + other.getOwner() + " фишка #" + other.getId() + " (на базу)");
+                        System.out.println("  -> Срублена " + other.getOwner() + " фишка номер" + other.getId() + " (на базу)");
                     }
                 }
                 if (bonusAdvancesEnabled) {
@@ -95,10 +95,10 @@ public class Rules {
         TokenState state = lastMovedToken.getState();
         if (state == TokenState.COLOR_TRACK) {
             lastMovedToken.sendToColorStart();
-            System.out.println("  -> Фишка #" + lastMovedToken.getId() + " возвращена в начало цветной дорожки (шаг 51).");
+            System.out.println("  -> Фишка номер " + lastMovedToken.getId() + " возвращена в начало цветной дорожки (шаг 51).");
         } else if (state != TokenState.HOME) {
             lastMovedToken.sendToBase();
-            System.out.println("  -> Фишка #" + lastMovedToken.getId() + " возвращена на базу.");
+            System.out.println("  -> Фишка номер " + lastMovedToken.getId() + " возвращена на базу.");
         }
     }
 
@@ -144,6 +144,6 @@ public class Rules {
             }
         }
         token.setProgress(target);
-        System.out.println("  -> Бонус +" + bonus + " " + reason + ": фишка #" + token.getId() + " теперь на шаге " + token.getProgress());
+        System.out.println("  -> Бонус +" + bonus + " " + reason + ": фишка номер" + token.getId() + " теперь на шаге " + token.getProgress());
     }
 }

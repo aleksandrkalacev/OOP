@@ -38,14 +38,14 @@ public class Move {
     public String describe() {
         String text;
         if (token.getState() == TokenState.BASE) {
-            text = "Фишка номер" + token.getId() + " -> выход с базы (шаг 0)";
+            text = "Фишка номер " + token.getId() + " -> выход с базы (шаг 0)";
         } else if (targetProgress == 56) {
-            text = "Фишка номер" + token.getId() + " -> ДОМ (шаг 56)";
+            text = "Фишка номер " + token.getId() + " -> ДОМ (шаг 56)";
         } else {
-            text = "Фишка номер" + token.getId() + ": шаг " + token.getProgress() + " -> " + targetProgress + " (+" + steps + ")";
+            text = "Фишка номер " + token.getId() + ": шаг " + token.getProgress() + " -> " + targetProgress + " (+" + steps + ")";
         }
         if (capturesOpponent) {
-            text += " [СРУБ!]";
+            text += " [СРУБ]";
         }
         if (landsOnSafeCell) {
             text += " [БЕЗОПАСНАЯ]";

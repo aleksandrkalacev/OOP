@@ -5,6 +5,7 @@ public enum Color {
     RED(0),
     GREEN(1);
 
+
     private final int slot;
 
     Color(int slot) {

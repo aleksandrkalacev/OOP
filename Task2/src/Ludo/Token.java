@@ -54,11 +54,11 @@ public class Token {
             return "Фишка " + id + " [БАЗА]";
         }
         if (st == TokenState.HOME) {
-            return "Фишка номер" + id + " [ДОМ]";
+            return "Фишка  " + id + " [ДОМ]";
         }
         if (st == TokenState.COLOR_TRACK) {
-            return "Фишка номер" + id + " [шаг " + progress + "/56]";
+            return "Фишка  " + id + " [шаг " + progress + "/56]";
         }
-        return "Фишка номер" + id + " [шаг " + progress + "/56, клетка " + owner.toTrackCell(progress) + "]";
+        return "Фишка  " + id + " [шаг " + progress + "/56, клетка " + owner.toTrackCell(progress) + "]";
     }
 }

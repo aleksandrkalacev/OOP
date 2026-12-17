@@ -20,7 +20,7 @@ public class Ludo {
         int turnIdx = 0;
         Token lastMovedToken = null;
 
-        System.out.println("Старт игры Лудо на двоих.");
+        System.out.println("Начинается игра, я открываю ...");
 
         while (true) {
             ConsolePlayer player = players.get(turnIdx % players.size());
@@ -28,7 +28,7 @@ public class Ludo {
             turnCount++;
             int consecutiveSixes = 0;
 
-            System.out.println("\n=== Ход #" + turnCount + " | Игрок: " + color + " ===");
+            System.out.println("\n===== Хoд " + turnCount + " / Игрк: " + color + " ==========");
             board.print();
 
             while (true) {
@@ -39,7 +39,7 @@ public class Ludo {
                 if (rolled == 6) {
                     consecutiveSixes++;
                     if (consecutiveSixes == 3) {
-                        System.out.println("Три шестёрки подряд! Штраф:");
+                        System.out.println("Три шестерки подряд.Штраф:");
                         rules.applyTripleSixPenalty(lastMovedToken, color);
                         break;
                     }
@@ -56,7 +56,7 @@ public class Ludo {
                     continue;
                 }
 
-                Move chosen = player.chooseMove(legalMoves);
+                Move chosen = player.selectMove(board, color, rolled, legalMoves);
                 rules.applyMove(board, color, chosen);
                 lastMovedToken = chosen.getToken();
 

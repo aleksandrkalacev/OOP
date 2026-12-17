@@ -1,5 +1,7 @@
 package Ludo;
 
+
+
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -20,9 +22,21 @@ public class Board {
         }
     }
 
+
+    public void setTokenProgress(Color color, int tokenId, int progress) {
+        for (Token token : getTokens(color)) {
+            if (token.getId() == tokenId) {
+                token.setProgress(progress);
+                return;
+            }
+        }
+    }
+
+
     public List<Token> getTokens(Color color) {
         return tokensByColor.get(color);
     }
+
 
     public List<Token> getAllTokens() {
         List<Token> all = new ArrayList<>();
@@ -32,46 +46,35 @@ public class Board {
         return all;
     }
 
+
     public boolean isSafeCell(int cell) {
         return SAFE_CELLS.contains(cell);
     }
 
+
     public int countOnBase(Color color) {
-        int count = 0;
-        for (Token token : getTokens(color)) {
-            if (token.getState() == TokenState.BASE) {
-                count++;
-            }
-        }
-        return count;
+        return (int) getTokens(color).stream()
+                .filter(t -> t.getState() == TokenState.BASE)
+                .count();
     }
 
+
     public boolean allInHome(Color color) {
-        for (Token token : getTokens(color)) {
-            if (token.getState() != TokenState.HOME) {
-                return false;
-            }
-        }
-        return true;
+        return getTokens(color).stream()
+                .allMatch(t -> t.getState() == TokenState.HOME);
     }
 
     public List<Token> getTokensOnSharedCell(int cell) {
-        List<Token> result = new ArrayList<>();
-        for (Token token : getAllTokens()) {
-            if (token.getState() == TokenState.SHARED_TRACK && token.getOwner().toTrackCell(token.getProgress()) == cell) {
-                result.add(token);
-            }
-        }
-        return result;
+        return getAllTokens().stream()
+                .filter(t -> t.getState() == TokenState.SHARED_TRACK)
+                .filter(t -> t.getOwner().toTrackCell(t.getProgress()) == cell)
+                .toList();
     }
 
+
     public boolean hasOpponentOnCell(Color player, int cell) {
-        for (Token token : getTokensOnSharedCell(cell)) {
-            if (token.getOwner() != player) {
-                return true;
-            }
-        }
-        return false;
+        return getTokensOnSharedCell(cell).stream()
+                .anyMatch(t -> t.getOwner() != player);
     }
 
     public boolean isBlockedFor(Color player, int cell) {
@@ -82,14 +85,12 @@ public class Board {
         if (isSafeCell(cell)) {
             return true;
         }
-        int ownCount = 0;
-        for (Token token : onCell) {
-            if (token.getOwner() == player) {
-                ownCount++;
-            }
-        }
+        long ownCount = onCell.stream()
+                .filter(t -> t.getOwner() == player)
+                .count();
         return ownCount >= 2;
     }
+
 
     public boolean canLandOnSharedCell(Color player, int cell) {
         if (getTokensOnSharedCell(cell).size() >= 2) {
@@ -98,13 +99,13 @@ public class Board {
         return !isBlockedFor(player, cell);
     }
 
+
     public void print() {
         System.out.println("--- Состояние поля ---");
         for (Color color : Color.values()) {
-            List<String> parts = new ArrayList<>();
-            for (Token token : getTokens(color)) {
-                parts.add(token.describe());
-            }
+            List<String> parts = getTokens(color).stream()
+                    .map(Token::describe)
+                    .toList();
             System.out.println(color + ": " + String.join(" | ", parts));
         }
         System.out.println("----------------------");

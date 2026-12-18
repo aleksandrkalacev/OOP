@@ -23,13 +23,12 @@ public class TournamentRunner {
     ) {
     }
 
-    // Параллельно запускает заданное число партий и возвращает результаты
     public static List<GameResult> runParallel(
             int gamesCount,
             boolean bonusAdvancesEnabled,
             List<StrategyParticipant> participants,
-            long baseSeed
-    ) {
+            long baseSeed)
+    {
         int threads = Math.min(Runtime.getRuntime().availableProcessors(), 8);
         ExecutorService pool = Executors.newFixedThreadPool(Math.max(1, threads));
         try {
@@ -55,7 +54,6 @@ public class TournamentRunner {
         }
     }
 
-    // Проводит одну автоматическую партию между стратегиями без консольного шума
     private static GameResult playSingleBotGame(
             long seed,
             boolean bonusAdvancesEnabled,
@@ -114,8 +112,7 @@ public class TournamentRunner {
         StrategyParticipant fallback = participants.get(turnIdx % participants.size());
         return new GameResult(fallback.color(), fallback.name(), turnCount, bonusAdvancesEnabled);
     }
-
-    // Печатает сводную статистику по списку сыгранных партий
+    
     public static void printStatistics(String title, List<GameResult> results) {
         System.out.println("\n=== " + title + " (партий: " + results.size() + ") ===");
         if (results.isEmpty()) {

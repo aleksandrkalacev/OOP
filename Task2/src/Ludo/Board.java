@@ -22,7 +22,14 @@ public class Board {
         }
     }
 
-
+    /**
+     * Устанавливает значение прогресса конкретной фишки по цвету и идентификатору.
+     * Используется при загрузке сохранённого состояния партии.
+     *
+     * @param color цвет игрока
+     * @param tokenId идентификатор фишки (0..3)
+     * @param progress новое значение прогресса фишки
+     */
     public void setTokenProgress(Color color, int tokenId, int progress) {
         for (Token token : getTokens(color)) {
             if (token.getId() == tokenId) {
@@ -64,6 +71,14 @@ public class Board {
                 .allMatch(t -> t.getState() == TokenState.HOME);
     }
 
+    /**
+     * Возвращает список всех фишек, находящихся на заданной клетке общего круга.
+     * Учитываются только фишки в состоянии {@link TokenState#SHARED_TRACK},
+     * чей прогресс после перевода в координаты круга совпадает с {@code cell}.
+     *
+     * @param cell номер клетки общего круга в диапазоне {@code 0..51}
+     * @return список фишек на указанной клетке круга
+     */
     public List<Token> getTokensOnSharedCell(int cell) {
         return getAllTokens().stream()
                 .filter(t -> t.getState() == TokenState.SHARED_TRACK)
@@ -77,6 +92,15 @@ public class Board {
                 .anyMatch(t -> t.getOwner() != player);
     }
 
+    /**
+     * Проверяет, образуется ли на клетке общего круга блок для указанного игрока.
+     * Блок возникает, если на клетке не менее двух фишек и при этом клетка безопасна
+     * либо не менее двух фишек принадлежат самому игроку.
+     *
+     * @param player игрок, для которого проверяется проходимость клетки
+     * @param cell номер клетки общего круга в диапазоне {@code 0..51}
+     * @return {@code true}, если клетка заблокирована для {@code player}, иначе {@code false}
+     */
     public boolean isBlockedFor(Color player, int cell) {
         List<Token> onCell = getTokensOnSharedCell(cell);
         if (onCell.size() < 2) {

@@ -17,7 +17,13 @@ public class GameStateIO {
             Board board
     ) {
     }
-
+    /**
+     * Сериализует состояние партии и текущие позиции всех фишек в JSON-файл.
+     *
+     * @param path путь к целевому JSON-файлу
+     * @param state сохраняемое состояние игры
+     * @throws IOException при ошибке записи в файл
+     */
     public static void saveToFile(Path path, SavedGameState state) throws IOException {
         StringBuilder sb = new StringBuilder();
         sb.append("{\n");
@@ -42,6 +48,13 @@ public class GameStateIO {
         Files.writeString(path, sb.toString(), StandardCharsets.UTF_8);
     }
 
+    /**
+     * Загружает состояние партии и восстанавливает прогресс всех фишек из JSON-файла.
+     *
+     * @param path путь к файлу сохранения
+     * @return восстановленное состояние партии
+     * @throws IOException при ошибке чтения файла
+     */
     public static SavedGameState loadFromFile(Path path) throws IOException {
         int turnCount = 0;
         int turnIdx = 0;
@@ -71,6 +84,14 @@ public class GameStateIO {
         return new SavedGameState(turnCount, turnIdx, consecutiveSixes, bonusAdvances, board);
     }
 
+    /**
+     * Извлекает подстроку, расположенную между строками {@code start} и {@code end}.
+     *
+     * @param text исходная строка
+     * @param start левый разделитель
+     * @param end правый разделитель
+     * @return найденная подстрока между разделителями
+     */
     private static String between(String text, String start, String end) {
         int a = text.indexOf(start) + start.length();
         int b = text.indexOf(end, a);

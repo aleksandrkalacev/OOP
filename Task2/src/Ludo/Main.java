@@ -9,6 +9,13 @@ import java.util.Scanner;
 
 public class Main {
 
+    /**
+     * Точка входа: запускает либо интерактивную консольную партию с проверкой
+     * сохранения и загрузки JSON, либо параллельный турнир на 10 000 партий.
+     *
+     * @param args аргументы командной строки (не используются)
+     * @throws IOException при ошибке работы с файлом сохранения
+     */
     public static void main(String[] args) throws IOException {
         long seed = System.currentTimeMillis();
         Scanner scanner = new Scanner(System.in);
@@ -39,6 +46,12 @@ public class Main {
         game.start();
     }
 
+    /**
+     * Запускает серии из 10 000 партий с включёнными и выключенными бонусными продвижениями
+     * и выводит сравнительную статистику по стратегиям.
+     *
+     * @param seed базовый seed для генератора случайных чисел
+     */
     private static void runTournamentDemo(long seed) {
         List<TournamentRunner.StrategyParticipant> participants = List.of(
                 new TournamentRunner.StrategyParticipant(Color.RED, "Aggressive", BotStrategy.aggressive()),

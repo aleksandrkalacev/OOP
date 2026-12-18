@@ -10,6 +10,17 @@ public class Rules {
         this.bonusAdvancesEnabled = bonusAdvancesEnabled;
     }
 
+    /**
+     * Формирует список всех допустимых ходов для игрока при текущем броске кубика.
+     * Учитывает выход с базы по пятёрке, бонус {@code 6 -> 7} при пустой базе,
+     * точный вход в дом, отсутствие блоков на пути и возможность остановки на клетке.
+     *
+     * @param board текущее игровое поле
+     * @param player активный игрок
+     * @param dice выпавшее значение кубика ({@code 1..6})
+     * @return список допустимых ходов (может быть пустым, если ходить нельзя)
+     */
+
     public List<Move> getLegalMoves(Board board, Color player, int dice) {
         List<Move> moves = new ArrayList<>();
         boolean hasBaseTokens = board.countOnBase(player) > 0;
@@ -58,6 +69,15 @@ public class Rules {
         return moves;
     }
 
+    /**
+     * Применяет выбранный ход к доске, обрабатывает сруб фишек соперника и начисляет
+     * бонусные продвижения ({@code +20} за сруб и {@code +10} другой фишке за вход в дом),
+     * если бонусные правила включены.
+     *
+     * @param board текущее игровое поле
+     * @param player игрок, совершающий ход
+     * @param move выбранный допустимый ход
+     */
     public void applyMove(Board board, Color player, Move move) {
         Token token = move.getToken();
         token.setProgress(move.getTargetProgress());
@@ -88,6 +108,14 @@ public class Rules {
         }
     }
 
+    /**
+     * Применяет штраф за три шестёрки подряд к последней перемещённой фишке игрока:
+     * возвращает её на базу либо в начало цветной дорожки (шаг {@code 51}),
+     * если фишка уже находилась на цветной дорожке и ещё не вошла в дом.
+     *
+     * @param lastMovedToken последняя ходившая фишка
+     * @param currentPlayer игрок, выбросивший три шестёрки подряд
+     */
     public void applyTripleSixPenalty(Token lastMovedToken, Color currentPlayer) {
         if (lastMovedToken == null || lastMovedToken.getOwner() != currentPlayer) {
             return;
@@ -122,6 +150,17 @@ public class Rules {
         return null;
     }
 
+    /**
+     * Продвигает фишку на указанное число бонусных шагов, если она активна
+     * (не на базе и не в доме), путь свободен от блоков, а конечная клетка допускает остановку.
+     * При попадании на небезопасную клетку общего круга срубает фишки соперников.
+     *
+     * @param board текущее игровое поле
+     * @param player владелец фишки
+     * @param token фишка, получающая бонусное продвижение
+     * @param bonus число бонусных шагов
+     * @param reason текстовое описание причины бонуса для вывода в лог
+     */
     private void applyBonusAdvance(Board board, Color player, Token token, int bonus, String reason) {
         if (token.getState() == TokenState.HOME || token.getState() == TokenState.BASE) {
             return;

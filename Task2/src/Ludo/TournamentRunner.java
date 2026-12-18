@@ -19,10 +19,18 @@ public class TournamentRunner {
     public record StrategyParticipant(
             Color color,
             String name,
-            MoveStrategy strategy
-    ) {
-    }
+            MoveStrategy strategy) { }
 
+    /**
+     * Запускает заданное количество партий параллельно в пуле потоков {@link java.util.concurrent.ExecutorService},
+     * используя отдельный детерминированный seed для каждой игры.
+     *
+     * @param gamesCount количество партий в серии
+     * @param bonusAdvancesEnabled флаг включения бонусных продвижений
+     * @param participants список участников со стратегиями выбора хода
+     * @param baseSeed базовый seed для генерации seed отдельных партий
+     * @return список результатов всех сыгранных партий
+     */
     public static List<GameResult> runParallel(
             int gamesCount,
             boolean bonusAdvancesEnabled,
@@ -53,7 +61,15 @@ public class TournamentRunner {
             pool.shutdown();
         }
     }
-
+    /**
+     * Проводит одну автоматическую партию между стратегиями до победы одного из участников
+     * или достижения защитного лимита ходов.
+     *
+     * @param seed seed генератора кубика для данной партии
+     * @param bonusAdvancesEnabled флаг включения бонусных продвижений
+     * @param participants список участников партии
+     * @return результат сыгранной партии
+     */
     private static GameResult playSingleBotGame(
             long seed,
             boolean bonusAdvancesEnabled,
@@ -112,7 +128,14 @@ public class TournamentRunner {
         StrategyParticipant fallback = participants.get(turnIdx % participants.size());
         return new GameResult(fallback.color(), fallback.name(), turnCount, bonusAdvancesEnabled);
     }
-    
+
+    /**
+     * Вычисляет и выводит в консоль статистику по результатам серии партий:
+     * долю побед каждой стратегии и среднюю длительность партии в ходах.
+     *
+     * @param title заголовок блока статистики
+     * @param results список результатов сыгранных партий
+     */
     public static void printStatistics(String title, List<GameResult> results) {
         System.out.println("\n=== " + title + " (партий: " + results.size() + ") ===");
         if (results.isEmpty()) {
@@ -131,8 +154,7 @@ public class TournamentRunner {
                 .sorted(Map.Entry.<String, Long>comparingByValue(Comparator.reverseOrder()))
                 .forEach(entry -> {
                     double share = (entry.getValue() * 100.0) / results.size();
-                    System.out.printf("  Стратегия %-14s: %5d побед (%.2f%%)%n",
-                            entry.getKey(), entry.getValue(), share);
+                    System.out.printf("  Стратегия %-14s: %5d побед (%.2f%%)%n", entry.getKey(), entry.getValue(), share);
                 });
 
         System.out.printf("  Средняя длительность партии: %.2f ходов%n", avgTurns);

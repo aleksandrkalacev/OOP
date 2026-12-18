@@ -14,7 +14,10 @@ public class Ludo {
         this.rules = rules;
         this.players = players;
     }
-
+    /**
+     * Запускает основной игровой цикл до тех пор, пока все фишки одного из игроков
+     * не достигнут дома, чередуя ходы игроков и обрабатывая дополнительные броски на шестёрке.
+     */
     public void start() {
         int turnCount = 0;
         int turnIdx = 0;

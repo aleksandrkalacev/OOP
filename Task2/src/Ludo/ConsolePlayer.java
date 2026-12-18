@@ -25,6 +25,16 @@ public class ConsolePlayer implements MoveStrategy {
         scanner.nextLine();
     }
 
+    /**
+     * Выводит в консоль список доступных ходов и считывает выбор игрока.
+     * Реализует контракт {@link MoveStrategy} для консольного игрока.
+     *
+     * @param board текущее игровое поле
+     * @param color цвет активного игрока
+     * @param dice выпавшее значение кубика
+     * @param legalMoves список допустимых ходов
+     * @return выбранный игроком допустимый ход
+     */
     @Override
     public Move selectMove(Board board, Color color, int dice, List<Move> legalMoves) {
         for (int i = 0; i < legalMoves.size(); i++) {
